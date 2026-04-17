@@ -1,0 +1,78 @@
+import { useRef } from "react";
+
+const userColors = ["#1a73e8","#ea4335","#34a853","#fbbc04","#ff6d00","#46bdc6","#9334e6"];
+function getColor(email = "") {
+  return userColors[email.charCodeAt(0) % userColors.length];
+}
+
+export default function Navbar({ onMenuClick, searchQuery, onSearch }) {
+  const email = localStorage.getItem("userEmail") || "user@email.com";
+  const initial = email[0].toUpperCase();
+  const color = getColor(email);
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("userEmail");
+    window.location.href = "/login";
+  };
+
+  return (
+    <header className="navbar">
+      {/* Hamburger */}
+      <button className="menu-btn" onClick={onMenuClick} title="Main menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+        </svg>
+      </button>
+
+      {/* Logo */}
+      <div className="logo">
+        <span className="logo-text">
+          <span className="g">G</span>
+          <span className="m1">m</span>
+          <span className="a">a</span>
+          <span className="i">i</span>
+          <span className="l1">l</span>
+        </span>
+      </div>
+
+      {/* Search */}
+      <div className="search-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+        </svg>
+        <input
+          type="text"
+          placeholder="Search mail"
+          value={searchQuery}
+          onChange={(e) => onSearch(e.target.value)}
+        />
+      </div>
+
+      {/* Right side */}
+      <div className="navbar-right">
+        <button className="icon-btn" title="Refresh" onClick={() => window.location.reload()}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+          </svg>
+        </button>
+
+        <button className="icon-btn" title="Settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+          </svg>
+        </button>
+
+        {/* User avatar */}
+        <div
+          className="user-avatar"
+          style={{ background: color }}
+          onClick={handleLogout}
+          title={`${email} — click to sign out`}
+        >
+          {initial}
+        </div>
+      </div>
+    </header>
+  );
+}
